@@ -1,0 +1,38 @@
+body {
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0;
+  padding: 1rem;
+}
+main {
+  max-width: 40rem;
+}
+section {
+  margin-block: 2rem;
+}
+label,
+input,
+code {
+  display: block;
+}
+input {
+  font-size: 1rem;
+  padding: 0.5rem;
+  width: 100%;
+  max-width: 20rem;
+  box-sizing: border-box;
+  border: 1px solid #555;
+}
+input[aria-invalid="true"] {
+  border-left: 6px solid #c00;
+}
+:focus-visible {
+  outline: 3px solid #1a5fd0;
+  outline-offset: 2px;
+}
+button {
+  font-size: 1rem;
+  padding: 0.5rem 0.75rem;
+  margin: 0.5rem 0.5rem 0 0;
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TalkBack: aria-invalid + aria-describedby test</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>TalkBack: aria-invalid + aria-describedby test</h1>
+    <p>Swipe to each field with TalkBack and note whether the description under the field is announced.</p>
+
+    <section>
+      <h2>A. Baseline: aria-describedby only</h2>
+      <label for="field-a">First name</label>
+      <input type="text" id="field-a" aria-describedby="desc-a">
+      <p id="desc-a">Description A: enter your first name.</p>
+      <code id="readout-a" aria-hidden="true"></code>
+    </section>
+
+    <section>
+      <h2>B. Static: aria-invalid and aria-describedby in markup</h2>
+      <label for="field-b">Last name</label>
+      <input type="text" id="field-b" aria-invalid="true" aria-describedby="desc-b">
+      <p id="desc-b">Error B: last name must not be empty.</p>
+      <code id="readout-b" aria-hidden="true"></code>
+    </section>
+
+    <section>
+      <h2>C. Scripted attributes</h2>
+      <label for="field-c">Town</label>
+      <input type="text" id="field-c">
+      <p id="desc-c">Error C: town must contain letters only.</p>
+      <code id="readout-c" aria-hidden="true"></code>
+      <div class="buttons">
+        <button type="button" id="set-c">Set error on field C</button>
+        <button type="button" id="clear-c">Clear field C</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>D. Scripted text</h2>
+      <label for="field-d">Postcode</label>
+      <input type="text" id="field-d" aria-describedby="desc-d">
+      <p id="desc-d"></p>
+      <code id="readout-d" aria-hidden="true"></code>
+      <div class="buttons">
+        <button type="button" id="set-d">Set error on field D</button>
+        <button type="button" id="clear-d">Clear field D</button>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
