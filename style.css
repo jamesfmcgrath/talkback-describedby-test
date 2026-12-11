@@ -12,9 +12,11 @@ section {
   margin-block: 2rem;
 }
 label,
-input,
-code {
+input {
   display: block;
+}
+.readout {
+  font-family: monospace;
 }
 input {
   font-size: 1rem;

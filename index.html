@@ -9,46 +9,72 @@
 <body>
   <main>
     <h1>TalkBack: aria-invalid + aria-describedby test</h1>
-    <p>Swipe to each field with TalkBack and note whether the description under the field is announced.</p>
+    <p>This page tests whether TalkBack reads the description or error text of a form field when focus lands on the field.</p>
+
+    <section>
+      <h2>How to run the test</h2>
+      <ol>
+        <li>Turn TalkBack on and open this page in Chrome on Android.</li>
+        <li>In each section, swipe to the text field and pause for a few seconds before swiping again. TalkBack may read a description after a short delay.</li>
+        <li>Note what TalkBack says while focus is on the field: the label, whether it reports the field as invalid, and whether the description or error text is read.</li>
+        <li>The description text and the attribute line under each field are also separate swipe stops. Hearing them on the next swipe does not count. The question is whether they are read while focus is on the field.</li>
+        <li>Sections C and D have Set and Clear buttons. Follow the steps in those sections. TalkBack should announce the result when you activate a button.</li>
+      </ol>
+      <p>Please record the device, Android version, TalkBack version and Chrome version with your results.</p>
+    </section>
 
     <section>
       <h2>A. Baseline: aria-describedby only</h2>
       <label for="field-a">First name</label>
-      <input type="text" id="field-a" aria-describedby="desc-a">
+      <input type="text" id="field-a" autocomplete="off" aria-describedby="desc-a">
       <p id="desc-a">Description A: enter your first name.</p>
-      <code id="readout-a" aria-hidden="true"></code>
+      <p id="readout-a" class="readout"></p>
     </section>
 
     <section>
       <h2>B. Static: aria-invalid and aria-describedby in markup</h2>
       <label for="field-b">Last name</label>
-      <input type="text" id="field-b" aria-invalid="true" aria-describedby="desc-b">
+      <input type="text" id="field-b" autocomplete="off" aria-invalid="true" aria-describedby="desc-b">
       <p id="desc-b">Error B: last name must not be empty.</p>
-      <code id="readout-b" aria-hidden="true"></code>
+      <p id="readout-b" class="readout"></p>
     </section>
 
     <section>
       <h2>C. Scripted attributes</h2>
+      <ol>
+        <li>Swipe to the Town field and note what is read. No error attributes are set yet.</li>
+        <li>Swipe on to the "Set error on field C" button and activate it. This adds aria-invalid and aria-describedby to the field.</li>
+        <li>Swipe back to the Town field and note what is read now.</li>
+        <li>"Clear field C" removes both attributes.</li>
+      </ol>
       <label for="field-c">Town</label>
-      <input type="text" id="field-c">
+      <input type="text" id="field-c" autocomplete="off">
       <p id="desc-c">Error C: town must contain letters only.</p>
-      <code id="readout-c" aria-hidden="true"></code>
+      <p id="readout-c" class="readout"></p>
       <div class="buttons">
         <button type="button" id="set-c">Set error on field C</button>
         <button type="button" id="clear-c">Clear field C</button>
       </div>
+      <p id="status-c" role="status"></p>
     </section>
 
     <section>
       <h2>D. Scripted text</h2>
+      <ol>
+        <li>Swipe to the Postcode field and note what is read. It points at an empty description.</li>
+        <li>Swipe on to the "Set error on field D" button and activate it. This adds aria-invalid and puts error text into the description.</li>
+        <li>Swipe back to the Postcode field and note what is read now.</li>
+        <li>"Clear field D" removes aria-invalid and the error text.</li>
+      </ol>
       <label for="field-d">Postcode</label>
-      <input type="text" id="field-d" aria-describedby="desc-d">
+      <input type="text" id="field-d" autocomplete="off" aria-describedby="desc-d">
       <p id="desc-d"></p>
-      <code id="readout-d" aria-hidden="true"></code>
+      <p id="readout-d" class="readout"></p>
       <div class="buttons">
         <button type="button" id="set-d">Set error on field D</button>
         <button type="button" id="clear-d">Clear field D</button>
       </div>
+      <p id="status-d" role="status"></p>
     </section>
   </main>
   <script src="script.js"></script>
