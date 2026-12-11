@@ -18,7 +18,7 @@
         <li>In each section, swipe to the text field and pause for a few seconds before swiping again. TalkBack may read a description after a short delay.</li>
         <li>Note what TalkBack says while focus is on the field: the label, whether it reports the field as invalid, and whether the description or error text is read.</li>
         <li>The description text and the attribute line under each field are also separate swipe stops. Hearing them on the next swipe does not count. The question is whether they are read while focus is on the field.</li>
-        <li>Sections C and D have Set and Clear buttons. Follow the steps in those sections. TalkBack should announce the result when you activate a button.</li>
+        <li>Sections C to F have Set and Clear buttons. Follow the steps in those sections. TalkBack should announce the result when you activate a button.</li>
       </ol>
       <p>Please record the device, Android version, TalkBack version and Chrome version with your results.</p>
     </section>
@@ -75,6 +75,48 @@
         <button type="button" id="clear-d">Clear field D</button>
       </div>
       <p id="status-d" role="status"></p>
+    </section>
+
+    <section>
+      <h2>E. Inserted error element with aria-live</h2>
+      <p>This copies the pattern on the Find a Plan age field: the error paragraph does not exist until the error occurs, and it carries aria-live="polite" and aria-atomic="true". TalkBack may read the error when it is inserted. That is separate from whether it is read when you return to the field.</p>
+      <ol>
+        <li>Swipe to the Age field and note what is read. aria-invalid is "false" and there is no error element yet.</li>
+        <li>Swipe on to the "Set error on field E" button and activate it. This sets aria-invalid and aria-describedby, and inserts the error paragraph after the field in the same step.</li>
+        <li>Swipe back to the Age field and note what is read now.</li>
+        <li>"Clear field E" removes the error paragraph and aria-describedby, and sets aria-invalid back to "false".</li>
+      </ol>
+      <div id="wrap-e">
+        <label for="field-e">Age</label>
+        <input type="text" id="field-e" autocomplete="off" aria-invalid="false">
+      </div>
+      <p id="readout-e" class="readout"></p>
+      <div class="buttons">
+        <button type="button" id="set-e">Set error on field E</button>
+        <button type="button" id="clear-e">Clear field E</button>
+      </div>
+      <p id="status-e" role="status"></p>
+    </section>
+
+    <section>
+      <h2>F. Inserted error element without aria-live</h2>
+      <p>The same as E, but the error paragraph has no aria-live or aria-atomic. If E fails and F passes, the live region attributes on the description are the cause.</p>
+      <ol>
+        <li>Swipe to the Quantity field and note what is read. aria-invalid is "false" and there is no error element yet.</li>
+        <li>Swipe on to the "Set error on field F" button and activate it. This sets aria-invalid and aria-describedby, and inserts the error paragraph after the field in the same step.</li>
+        <li>Swipe back to the Quantity field and note what is read now.</li>
+        <li>"Clear field F" removes the error paragraph and aria-describedby, and sets aria-invalid back to "false".</li>
+      </ol>
+      <div id="wrap-f">
+        <label for="field-f">Quantity</label>
+        <input type="text" id="field-f" autocomplete="off" aria-invalid="false">
+      </div>
+      <p id="readout-f" class="readout"></p>
+      <div class="buttons">
+        <button type="button" id="set-f">Set error on field F</button>
+        <button type="button" id="clear-f">Clear field F</button>
+      </div>
+      <p id="status-f" role="status"></p>
     </section>
   </main>
   <script src="script.js"></script>

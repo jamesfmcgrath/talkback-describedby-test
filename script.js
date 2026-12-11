@@ -1,7 +1,10 @@
 (function () {
   'use strict';
 
-  var fieldNames = { a: 'First name', b: 'Last name', c: 'Town', d: 'Postcode' };
+  var fieldNames = {
+    a: 'First name', b: 'Last name', c: 'Town', d: 'Postcode',
+    e: 'Age', f: 'Quantity'
+  };
 
   function describeValue(value) {
     return value === null ? 'not set' : '"' + value + '"';
@@ -30,7 +33,7 @@
     }, 100);
   }
 
-  ['a', 'b', 'c', 'd'].forEach(updateReadout);
+  ['a', 'b', 'c', 'd', 'e', 'f'].forEach(updateReadout);
 
   var fieldC = document.getElementById('field-c');
   document.getElementById('set-c').addEventListener('click', function () {
@@ -56,4 +59,48 @@
     descD.textContent = '';
     announce('d', 'Field D cleared. ' + updateReadout('d'));
   });
+
+  // E and F: the error paragraph is created and inserted at the moment the
+  // attributes are set, the way a conditionally rendered React error is.
+  // E adds aria-live and aria-atomic to the paragraph; F does not.
+  function wireInserted(letter, live, text) {
+    var field = document.getElementById('field-' + letter);
+    var wrap = document.getElementById('wrap-' + letter);
+    var upper = letter.toUpperCase();
+
+    function removeError() {
+      var existing = document.getElementById('desc-' + letter);
+      if (existing) {
+        existing.parentNode.removeChild(existing);
+      }
+    }
+
+    document.getElementById('set-' + letter).addEventListener('click', function () {
+      removeError();
+      field.setAttribute('aria-describedby', 'desc-' + letter);
+      field.setAttribute('aria-invalid', 'true');
+      var error = document.createElement('p');
+      error.id = 'desc-' + letter;
+      if (live) {
+        error.setAttribute('aria-live', 'polite');
+        error.setAttribute('aria-atomic', 'true');
+      }
+      var prefix = document.createElement('span');
+      prefix.className = 'visually-hidden';
+      prefix.textContent = 'Error:';
+      error.appendChild(prefix);
+      error.appendChild(document.createTextNode(' ' + text));
+      wrap.appendChild(error);
+      announce(letter, 'Error set on field ' + upper + '. ' + updateReadout(letter));
+    });
+    document.getElementById('clear-' + letter).addEventListener('click', function () {
+      removeError();
+      field.removeAttribute('aria-describedby');
+      field.setAttribute('aria-invalid', 'false');
+      announce(letter, 'Field ' + upper + ' cleared. ' + updateReadout(letter));
+    });
+  }
+
+  wireInserted('e', true, 'Error E: enter an age between 18 and 99.');
+  wireInserted('f', false, 'Error F: enter a quantity between 1 and 10.');
 })();
